@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-box"></i> Gestión de Productos</h1>
+            <p>Administra tu inventario de productos de manera sencilla</p>
+        </header>
+
+        <main>
+            <!-- Formulario para agregar productos -->
+            <section class="form-section">
+                <h2><i class="fas fa-plus-circle"></i> Agregar Nuevo Producto</h2>
+                <form id="productForm" class="product-form">
+                    <div class="form-group">
+                        <label for="nombre">
+                            <i class="fas fa-tag"></i> Nombre del Producto
+                        </label>
+                        <input 
+                            type="text" 
+                            id="nombre" 
+                            name="nombre" 
+                            placeholder="Ej: Laptop Dell Inspiron"
+                            required
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="precio">
+                            <i class="fas fa-dollar-sign"></i> Precio
+                        </label>
+                        <input 
+                            type="number" 
+                            id="precio" 
+                            name="precio" 
+                            step="0.01" 
+                            min="0"
+                            placeholder="Ej: 899.99"
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Agregar Producto
+                    </button>
+                </form>
+            </section>
+
+            <!-- Tabla de productos -->
+            <section class="table-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Lista de Productos</h2>
+                    <button id="refreshBtn" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i> Actualizar
+                    </button>
+                </div>
+                
+                <div id="loading" class="loading hidden">
+                    <i class="fas fa-spinner fa-spin"></i> Cargando productos...
+                </div>
+                
+                <div id="errorMessage" class="error-message hidden"></div>
+                
+                <div class="table-container">
+                    <table id="productTable" class="product-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Precio</th>
+                                <th>Fecha de Creación</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <!-- Los productos se cargarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="emptyState" class="empty-state hidden">
+                    <i class="fas fa-box-open"></i>
+                    <h3>No hay productos</h3>
+                    <p>Agrega tu primer producto usando el formulario de arriba</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal de confirmación para eliminar -->
+        <div id="deleteModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Confirmar Eliminación</h3>
+                    <button class="close-btn" id="closeModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Estás seguro de que deseas eliminar este producto?</p>
+                    <div id="productToDelete" class="product-info"></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="cancelDelete" class="btn btn-secondary">Cancelar</button>
+                    <button id="confirmDelete" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Eliminar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notificaciones -->
+        <div id="notification" class="notification hidden">
+            <div class="notification-content">
+                <i class="notification-icon"></i>
+                <span class="notification-message"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "productos-backend",
+  "version": "1.0.0",
+  "description": "Backend API para gestión de productos con Fastify y PostgreSQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node migrations/migrate.js"
+  },
+  "dependencies": {
+    "fastify": "^4.24.3",
+    "pg": "^8.11.3",
+    "dotenv": "^16.3.1",
+    "@fastify/cors": "^8.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["fastify", "postgresql", "api", "productos"],
+  "author": "",
+  "license": "MIT"
+}
