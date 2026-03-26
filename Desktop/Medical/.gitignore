@@ -1,0 +1,18 @@
+# Secrets / env
+backend/.env
+backend/.env.*
+
+# Node / build artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Misc
+*.log
+*.sqlite3
+

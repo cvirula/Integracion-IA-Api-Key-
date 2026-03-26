@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic>=2
+python-multipart
+pdfplumber
+pillow
+pytesseract
+openai
+httpx
+python-dotenv
